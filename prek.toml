@@ -111,9 +111,9 @@ hooks = [
   {
     id = "format-dedent",
     name = "Format multiline strings with dedent",
-    entry = "uv tool run --python 3.14 format-dedent@0.2.0 --add-dedent --write",
+    entry = "uv run --isolated --python 3.14 --only-group format-dedent format-dedent --add-dedent --write",
     language = "python",
-    additional_dependencies = ["uv==0.11.7"],
+    additional_dependencies = ["uv==0.13.10"],
     types = ["python"],
     files = { glob = "**/*.py" },
     stages = ["pre-commit"]

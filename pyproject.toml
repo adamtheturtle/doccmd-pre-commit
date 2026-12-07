@@ -33,6 +33,7 @@ dev = [
     "yamlfix==1.19.1",
     "zizmor==1.33.1",
 ]
+format-dedent = [ "format-dedent==0.2.0" ]
 
 [tool.pyproject-fmt]
 indent = 4
