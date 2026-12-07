@@ -47,6 +47,30 @@ jobs:
         env:
           UV_PYTHON: ${{ matrix.python-version }}
 
+      - name: Smoke-test KW004 on a Python fixture
+        if: runner.os == 'Linux' && matrix.hook-stage == 'pre-commit'
+        run: |
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          cat > "$work/record.py" <<'PYTHON'
+          from dataclasses import dataclass
+
+
+          @dataclass
+          class Record:
+              value: int
+
+
+          Record(value=1)
+          PYTHON
+          status=0
+          output=$(uvx --python 3.14 --from strict-kwargs==2026.12.7.post2 strict-kwargs check --project-root "$work" --require-keyword-only-dataclasses "$work/record.py") || status=$?
+          printf '%s\n' "$output"
+          test "$status" -eq 1
+          grep -q 'KW004 .*value' <<< "$output"
+          sed -i 's/^@dataclass$/@dataclass(kw_only=True)/' "$work/record.py"
+          uvx --python 3.14 --from strict-kwargs==2026.12.7.post2 strict-kwargs check --project-root "$work" --require-keyword-only-dataclasses "$work/record.py"
+
       - name: Lint
         uses: j178/prek-action@v3.1.2
         with:
