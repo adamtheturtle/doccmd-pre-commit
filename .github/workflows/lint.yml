@@ -68,8 +68,8 @@ jobs:
           printf '%s\n' "$output"
           test "$status" -eq 1
           grep -q 'KW004 .*value' <<< "$output"
-          sed -i 's/^@dataclass$/@dataclass(kw_only=True)/' "$work/record.py"
-          uvx --python 3.14 --from strict-kwargs==2026.12.7.post2 strict-kwargs check --project-root "$work" --require-keyword-only-dataclasses "$work/record.py"
+          sed 's/^@dataclass$/@dataclass(kw_only=True)/' "$work/record.py" > "$work/keyword_record.py"
+          uvx --python 3.14 --from strict-kwargs==2026.12.7.post2 strict-kwargs check --project-root "$work" --require-keyword-only-dataclasses "$work/keyword_record.py"
 
       - name: Lint
         uses: j178/prek-action@v3.1.2
