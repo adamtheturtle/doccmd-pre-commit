@@ -109,6 +109,16 @@ hooks = [
     stages = ["pre-commit"]
   },
   {
+    id = "format-dedent",
+    name = "Format multiline strings with dedent",
+    entry = "uv run --isolated --python 3.14 --only-group format-dedent format-dedent --add-dedent --write",
+    language = "python",
+    additional_dependencies = ["uv==0.13.10"],
+    types = ["python"],
+    files = { glob = "**/*.py" },
+    stages = ["pre-commit"]
+  },
+  {
     id = "pydocstringformatter",
     name = "pydocstringformatter",
     entry = "uv run --group=dev pydocstringformatter",
