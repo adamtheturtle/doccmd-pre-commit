@@ -11,7 +11,7 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
-    "doccmd==2026.9.16.1",
+    "doccmd==2026.12.10",
 ]
 
 [dependency-groups]
