@@ -27,7 +27,7 @@ dev = [
     "shfmt-py==4.3.0",
     "snapper-fmt==0.12.0",
     "sphinx-lint==1.1.0",
-    "vale==3.29.0.0",
+    "vale==3.31.0.0",
     "yamlfix==1.19.1",
     "zizmor==1.33.1",
 ]
