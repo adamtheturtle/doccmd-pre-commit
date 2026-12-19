@@ -131,6 +131,7 @@ hooks = [
     id = "format-dedent", groups = ["lint-pre-commit"],
     priority = 159,
     name = "Format multiline strings with dedent",
+    # Install only the formatter so this hook can run without building the project.
     entry = "uv run --isolated --python 3.14 --only-group format-dedent format-dedent --add-dedent --write",
     language = "python",
     additional_dependencies = ["uv==0.14.0"],
