@@ -17,7 +17,7 @@ dev = [
     "actionlint-py==1.7.12.25",
     "doc8==2.0.0",
     "doc8-inline-markup==2026.11.18.3",
-    "prek==0.6.1",
+    "prek==0.6.2",
     "pydocstringformatter==1.0.1",
     "pyproject-fmt==2.31.6",
     # We add shellcheck-py not only for shell scripts and shell code blocks,
